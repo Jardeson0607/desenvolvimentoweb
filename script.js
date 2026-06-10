@@ -11,11 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     fetch('https://api.thedogapi.com/v1/images/search?limit=3')
-    .then(res => res.json())
-    .then(dados => {
-cardsContainer.innerHTML = '';
+        .then(res => res.json())
+        .then(dados => {
+            cardsContainer.innerHTML = '';
 
-                dados.forEach(pet => {
+            dados.forEach(pet => {
                 const descAleatoria = descricoes[Math.floor(Math.random() * descricoes.length)];
                 
                 let nomeExibido = '';
@@ -30,10 +30,10 @@ cardsContainer.innerHTML = '';
 
                 cardsContainer.innerHTML += `
                     <article class="card">
-                    <img src="${pet.url}" alt="Cachorro">
-                    <h3>${nomeExibido}</h3>
-                    <p>${descAleatoria}</p>
-                    <a href="${linkWhatsapp}" target="_blank" class="btn-adotar">Adotar</a>
+                        <img src="${pet.url}" alt="Cachorro">
+                        <h3>${nomeExibido}</h3>
+                        <p>${descAleatoria}</p>
+                        <a href="${linkWhatsapp}" target="_blank" class="btn-adotar">Adotar</a>
                     </article>
                 `;
             });
